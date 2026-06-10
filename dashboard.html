@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mein Dashboard | Kamm & Schere</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet (shared) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="main-header scrolled">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-title">Kamm & Schere</span>
+                <span class="logo-subtitle">Friseursalon</span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+                <span class="hamburger"></span>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="index.html" class="nav-link">Startseite</a></li>
+                    <li><a href="index.html#leistungen" class="nav-link">Leistungen</a></li>
+                    <li><a href="index.html#termin" class="nav-link">Termin buchen</a></li>
+                    <li><a href="#" class="nav-link btn-nav-cta" id="logoutBtn">Abmelden</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard Hero Area -->
+    <section class="dashboard-hero">
+        <div class="container dashboard-title-wrap">
+            <div class="welcome-text">
+                <p class="section-subtitle">Kundenportal</p>
+                <h1 id="welcomeUser">Hallo, Kunde!</h1>
+                <p>Verwalten Sie hier Ihre Termine und Anfragen im Friseursalon Kamm und Schere.</p>
+            </div>
+            <div>
+                <a href="index.html#termin" class="btn btn-primary">Neuer Termin</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Section -->
+    <section class="dashboard-section section-padding">
+        <div class="container">
+            <div class="dashboard-grid">
+                
+                <!-- Sidebar (Profile Card) -->
+                <aside class="sidebar-column">
+                    <div class="profile-card">
+                        <div class="profile-avatar" id="userAvatar">K</div>
+                        <h3 id="userName">Kunden-Name</h3>
+                        <p class="profile-email" id="userEmail">kunde@beispiel.de</p>
+                        
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-num" id="statTotal">0</span>
+                                <span class="stat-label">Anfragen</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-num" id="statConfirmed" style="color: #2ecc71;">0</span>
+                                <span class="stat-label">Bestätigt</span>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-secondary btn-block btn-small" id="sidebarLogoutBtn">Konto abmelden</button>
+                    </div>
+                </aside>
+
+                <!-- Content Area (Bookings List) -->
+                <main class="dashboard-content">
+                    <div class="content-block">
+                        <div class="block-header">
+                            <h2>Ihre Terminanfragen</h2>
+                            <button class="btn btn-secondary btn-small" id="refreshBtn">🔄 Aktualisieren</button>
+                        </div>
+
+                        <!-- Bookings Container -->
+                        <div class="bookings-list" id="bookingsList">
+                            <!-- Loading State -->
+                            <div class="empty-state">
+                                <p>Lade Termine...</p>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p class="copy-text">&copy; 2026 Friseursalon Kamm und Schere. Alle Rechte vorbehalten.</p>
+                <div class="legal-links">
+                    <a href="index.html#openImpressum">Impressum</a>
+                    <span class="separator">|</span>
+                    <a href="index.html#openDatenschutz">Datenschutz</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dashboard Logic Script -->
+    <script src="dashboard.js"></script>
+</body>
+</html>
